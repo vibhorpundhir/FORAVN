@@ -132,7 +132,7 @@ export function Hero() {
           boxShadow: "var(--shadow-soft)",
         }}
       >
-        Phoonk maar 🎂
+        Phoonk maaroo 🎂
       </motion.button>
 
       <AnimatePresence>
