@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 
 const message =
-  "Tujhe pata ho ya na ho — but tu important hai. Bohot. Aaj ke din sirf itna kehna chahta hoon ki main bahut khush hoon ki tu hai. Happy Birthday, Avantika. 🤍";
+  "Aapko pata ho ya na ho — but aap important hain. Bohot. Aaj ke din sirf itna kehna chahta hoon ki main bahut khush hoon ki aap hain. Happy Birthday, Avantika. 🤍";
 
 export function Closing() {
   const words = message.split(" ");
   return (
     <section
-      className="relative flex min-h-screen flex-col items-center justify-center px-6 py-24 text-center"
+      className="relative flex min-h-screen flex-col items-center justify-center px-6 py-20 text-center sm:py-24"
       style={{ background: "var(--gradient-closing)" }}
     >
       <motion.div
@@ -17,7 +17,7 @@ export function Closing() {
         transition={{ duration: 1.2, type: "spring" }}
         className="heart-pulse"
       >
-        <svg viewBox="0 0 24 24" className="h-32 w-32 sm:h-40 sm:w-40">
+        <svg viewBox="0 0 24 24" className="h-24 w-24 sm:h-40 sm:w-40">
           <defs>
             <radialGradient id="heartGrad" cx="50%" cy="40%">
               <stop offset="0%" stopColor="#fff" />
@@ -32,14 +32,14 @@ export function Closing() {
         </svg>
       </motion.div>
 
-      <p className="mt-10 max-w-xl text-lg leading-relaxed text-white sm:text-xl">
+      <p className="mt-10 max-w-xl text-base leading-relaxed text-white sm:text-xl">
         {words.map((w, i) => (
           <motion.span
             key={i}
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.4 + i * 0.12, duration: 0.5 }}
+            transition={{ delay: 0.4 + i * 0.1, duration: 0.5 }}
             className="inline-block"
           >
             {w}&nbsp;
@@ -51,10 +51,10 @@ export function Closing() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: 0.4 + words.length * 0.12 + 0.4, duration: 1 }}
+        transition={{ delay: 0.4 + words.length * 0.1 + 0.4, duration: 1 }}
         className="font-display mt-8 text-3xl text-white/95 sm:text-4xl"
       >
-        — Tere liye, dil se.
+        — Aapke liye, dil se.
       </motion.p>
     </section>
   );

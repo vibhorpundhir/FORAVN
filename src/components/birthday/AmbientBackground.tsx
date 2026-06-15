@@ -1,13 +1,44 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 function rand(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const handler = () => setIsMobile(mq.matches);
+    handler();
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+  return isMobile;
+}
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handler = () => setReduced(mq.matches);
+    handler();
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+  return reduced;
+}
+
 export function AmbientBackground() {
+  const isMobile = useIsMobile();
+  const reduced = useReducedMotion();
+
+  const petalCount = reduced ? 0 : isMobile ? 8 : 18;
+  const sparkleCount = reduced ? 8 : isMobile ? 14 : 28;
+  const heartCount = reduced ? 0 : isMobile ? 4 : 8;
+
   const petals = useMemo(
     () =>
-      Array.from({ length: 18 }).map((_, i) => ({
+      Array.from({ length: petalCount }).map((_, i) => ({
         id: i,
         left: rand(0, 100),
         delay: rand(0, 15),
@@ -15,12 +46,12 @@ export function AmbientBackground() {
         size: rand(14, 26),
         hue: rand(340, 360),
       })),
-    []
+    [petalCount]
   );
 
   const sparkles = useMemo(
     () =>
-      Array.from({ length: 28 }).map((_, i) => ({
+      Array.from({ length: sparkleCount }).map((_, i) => ({
         id: i,
         left: rand(0, 100),
         top: rand(0, 100),
@@ -28,24 +59,23 @@ export function AmbientBackground() {
         duration: rand(2.5, 5),
         size: rand(2, 5),
       })),
-    []
+    [sparkleCount]
   );
 
   const hearts = useMemo(
     () =>
-      Array.from({ length: 8 }).map((_, i) => ({
+      Array.from({ length: heartCount }).map((_, i) => ({
         id: i,
         left: rand(5, 95),
         delay: rand(0, 12),
         duration: rand(14, 24),
         size: rand(12, 20),
       })),
-    []
+    [heartCount]
   );
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Petals */}
       {petals.map((p) => (
         <svg
           key={`p-${p.id}`}
@@ -68,7 +98,6 @@ export function AmbientBackground() {
         </svg>
       ))}
 
-      {/* Sparkles */}
       {sparkles.map((s) => (
         <div
           key={`s-${s.id}`}
@@ -85,7 +114,6 @@ export function AmbientBackground() {
         />
       ))}
 
-      {/* Floating hearts */}
       {hearts.map((h) => (
         <svg
           key={`h-${h.id}`}

@@ -8,9 +8,11 @@ export function GiftBox() {
   const handleOpen = () => {
     if (opened) return;
     setOpened(true);
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const count = isMobile ? 80 : 140;
     const burst = (origin: { x: number; y: number }) =>
       confetti({
-        particleCount: 140,
+        particleCount: count,
         spread: 100,
         origin,
         colors: ["#e8728c", "#ffd9b8", "#e6d7f2", "#fadadd"],
@@ -21,26 +23,26 @@ export function GiftBox() {
   };
 
   return (
-    <section className="relative px-6 py-24">
+    <section className="relative px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-xl text-center">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-display text-4xl sm:text-5xl"
+          className="font-display text-2xl leading-snug sm:text-5xl"
           style={{ color: "var(--color-rose-deep)" }}
         >
-          Ek chhoti si surprise hai tere liye…
+          Ek chhoti si surprise hai aapke liye…
         </motion.h2>
 
-        <div className="relative mt-12 flex h-72 items-end justify-center">
+        <div className="relative mt-10 flex h-80 items-end justify-center sm:mt-12 sm:h-72">
           <button
             onClick={handleOpen}
-            className="relative"
+            className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2"
             aria-label="Open gift"
           >
-            <svg viewBox="0 0 200 200" className="h-56 w-56" style={{ filter: "drop-shadow(0 12px 30px rgba(232,114,140,0.4))" }}>
+            <svg viewBox="0 0 200 200" className="h-64 w-64 sm:h-60 sm:w-60" style={{ filter: "drop-shadow(0 12px 30px rgba(232,114,140,0.4))" }}>
               {/* Box base */}
               <rect x="35" y="90" width="130" height="90" rx="6" fill="#e8728c" />
               <rect x="92" y="90" width="16" height="90" fill="#fadadd" />
@@ -85,8 +87,8 @@ export function GiftBox() {
               style={{ boxShadow: "var(--shadow-soft)" }}
             >
               <p className="text-base leading-relaxed text-foreground sm:text-lg">
-                Yeh website tera gift hai — fancy nahi, but dil se. Ek insaan
-                ne socha, feel kiya, aur tere liye banaya. Hope it made you
+                Yeh website aapka gift hai — fancy nahi, but dil se. Ek insaan
+                ne socha, feel kiya, aur aapke liye banaya. Hope it made you
                 smile, Avantika. 🌸
               </p>
             </motion.div>
@@ -94,7 +96,7 @@ export function GiftBox() {
         </AnimatePresence>
 
         {!opened && (
-          <p className="mt-4 text-sm text-foreground/60">tap the box ✨</p>
+          <p className="mt-4 text-base text-foreground/60">tap the box ✨</p>
         )}
       </div>
     </section>
