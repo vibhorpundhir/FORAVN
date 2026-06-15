@@ -1,29 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AmbientBackground } from "@/components/birthday/AmbientBackground";
+import { Hero } from "@/components/birthday/Hero";
+import { Different } from "@/components/birthday/Different";
+import { Letter } from "@/components/birthday/Letter";
+import { Wishes } from "@/components/birthday/Wishes";
+import { GiftBox } from "@/components/birthday/GiftBox";
+import { Closing } from "@/components/birthday/Closing";
+import { MusicToggle } from "@/components/birthday/MusicToggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Happy Birthday, Avantika 🤍" },
+      { name: "description", content: "Ek chhoti si jagah — sirf tere liye. Happy Birthday, Avantika." },
+      { property: "og:title", content: "Happy Birthday, Avantika 🤍" },
+      { property: "og:description", content: "Ek chhoti si jagah — sirf tere liye." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative min-h-screen overflow-x-hidden">
+      <AmbientBackground />
+      <div className="relative z-10">
+        <Hero />
+        <Different />
+        <Letter />
+        <Wishes />
+        <GiftBox />
+        <Closing />
+      </div>
+      <MusicToggle />
+    </main>
   );
 }
