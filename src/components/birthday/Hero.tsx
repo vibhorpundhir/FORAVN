@@ -11,9 +11,11 @@ export function Hero() {
   const handleBlow = () => {
     setBlown(true);
     setShowPopup(true);
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const count = isMobile ? 70 : 120;
     const burst = (origin: { x: number; y: number }) =>
       confetti({
-        particleCount: 120,
+        particleCount: count,
         spread: 90,
         origin,
         colors: ["#e8728c", "#ffd9b8", "#e6d7f2", "#fadadd", "#fff8f0"],
@@ -26,12 +28,12 @@ export function Hero() {
   };
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 py-20 text-center">
+    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 py-16 text-center sm:py-20">
       <motion.h1
         initial="hidden"
         animate="visible"
         variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
-        className="font-display text-5xl leading-tight text-rose-deep sm:text-6xl md:text-7xl"
+        className="font-display text-4xl font-bold leading-tight sm:text-6xl md:text-7xl"
         style={{ color: "var(--color-rose-deep)" }}
       >
         {title.split("").map((ch, i) => (
@@ -54,8 +56,8 @@ export function Hero() {
         transition={{ delay: 2.2, duration: 1 }}
         className="mt-8 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg"
       >
-        Aaj ka din sirf tera hai — aur main bas yahi chahta hoon ki tu sirf
-        muskuraye, kuch nahi sochein.
+        Aaj ka din sirf aapka hai — aur main bas yahi chahta hoon ki aap sirf
+        muskuraayein, kuch na sochein.
       </motion.p>
 
       {/* Cake */}
@@ -65,7 +67,7 @@ export function Hero() {
         transition={{ delay: 2.6, duration: 0.8, type: "spring" }}
         className="mt-12"
       >
-        <svg viewBox="0 0 200 200" className="h-48 w-48 sm:h-56 sm:w-56" style={{ filter: "drop-shadow(0 10px 30px rgba(232,114,140,0.35))" }}>
+        <svg viewBox="0 0 200 200" className="h-40 w-40 sm:h-56 sm:w-56" style={{ filter: "drop-shadow(0 10px 30px rgba(232,114,140,0.35))" }}>
           {/* Candle */}
           <rect x="95" y="40" width="10" height="30" rx="2" fill="#fff" />
           <rect x="95" y="40" width="10" height="30" rx="2" fill="url(#candleStripe)" opacity="0.4" />
@@ -124,7 +126,7 @@ export function Hero() {
         whileTap={{ scale: 0.95 }}
         onClick={handleBlow}
         disabled={blown}
-        className="mt-8 rounded-full px-8 py-3 text-base font-medium text-white shadow-lg transition disabled:opacity-60"
+        className="mt-10 min-h-[52px] rounded-full px-8 py-4 text-base font-semibold text-white shadow-lg transition disabled:opacity-60"
         style={{
           background: "var(--gradient-closing)",
           boxShadow: "var(--shadow-soft)",
@@ -146,8 +148,8 @@ export function Hero() {
             <p className="font-display text-3xl" style={{ color: "var(--color-rose-deep)" }}>
               Wish aa gayi! ✨
             </p>
-            <p className="mt-3 text-sm text-foreground/80">
-              Teri smile hi mera favorite part hai.
+            <p className="mt-3 text-base leading-relaxed text-foreground/80">
+              Aapki smile hi mera favourite part hai.
             </p>
           </motion.div>
         )}

@@ -39,10 +39,10 @@ export function MusicToggle() {
       whileTap={{ scale: 0.9 }}
       onClick={toggle}
       aria-label={playing ? "Pause music" : "Play music"}
-      className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-white/80 backdrop-blur"
+      className="fixed right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 backdrop-blur"
       style={{ boxShadow: "var(--shadow-soft)" }}
     >
-      <span className="text-xl">{playing ? "🔊" : "🔈"}</span>
+      <span className="text-lg">{playing ? "🔊" : "🔈"}</span>
     </motion.button>
   );
 }
